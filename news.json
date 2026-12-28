@@ -1,0 +1,149 @@
+{
+ "maj": "Aperçu avec des articles d'exemple, pas de vraies actus.",
+ "articles": [
+  {
+   "rubrique": "Streetwear",
+   "source": "Exemple",
+   "titre": "Exemple d'article streetwear n°1",
+   "lien": ""
+  },
+  {
+   "rubrique": "Sneakers",
+   "source": "Exemple",
+   "titre": "Exemple d'article sneakers n°1",
+   "lien": ""
+  },
+  {
+   "rubrique": "Sport",
+   "source": "Exemple",
+   "titre": "Exemple d'article sport n°1",
+   "lien": ""
+  },
+  {
+   "rubrique": "Jeux vidéo",
+   "source": "Exemple",
+   "titre": "Exemple d'article jeux vidéo n°1",
+   "lien": ""
+  },
+  {
+   "rubrique": "Streetwear",
+   "source": "Exemple",
+   "titre": "Exemple d'article streetwear n°2",
+   "lien": ""
+  },
+  {
+   "rubrique": "Sneakers",
+   "source": "Exemple",
+   "titre": "Exemple d'article sneakers n°2",
+   "lien": ""
+  },
+  {
+   "rubrique": "Sport",
+   "source": "Exemple",
+   "titre": "Exemple d'article sport n°2",
+   "lien": ""
+  },
+  {
+   "rubrique": "Jeux vidéo",
+   "source": "Exemple",
+   "titre": "Exemple d'article jeux vidéo n°2",
+   "lien": ""
+  },
+  {
+   "rubrique": "Streetwear",
+   "source": "Exemple",
+   "titre": "Exemple d'article streetwear n°3",
+   "lien": ""
+  },
+  {
+   "rubrique": "Sneakers",
+   "source": "Exemple",
+   "titre": "Exemple d'article sneakers n°3",
+   "lien": ""
+  },
+  {
+   "rubrique": "Sport",
+   "source": "Exemple",
+   "titre": "Exemple d'article sport n°3",
+   "lien": ""
+  },
+  {
+   "rubrique": "Jeux vidéo",
+   "source": "Exemple",
+   "titre": "Exemple d'article jeux vidéo n°3",
+   "lien": ""
+  },
+  {
+   "rubrique": "Streetwear",
+   "source": "Exemple",
+   "titre": "Exemple d'article streetwear n°4",
+   "lien": ""
+  },
+  {
+   "rubrique": "Sneakers",
+   "source": "Exemple",
+   "titre": "Exemple d'article sneakers n°4",
+   "lien": ""
+  },
+  {
+   "rubrique": "Sport",
+   "source": "Exemple",
+   "titre": "Exemple d'article sport n°4",
+   "lien": ""
+  },
+  {
+   "rubrique": "Jeux vidéo",
+   "source": "Exemple",
+   "titre": "Exemple d'article jeux vidéo n°4",
+   "lien": ""
+  },
+  {
+   "rubrique": "Streetwear",
+   "source": "Exemple",
+   "titre": "Exemple d'article streetwear n°5",
+   "lien": ""
+  },
+  {
+   "rubrique": "Sneakers",
+   "source": "Exemple",
+   "titre": "Exemple d'article sneakers n°5",
+   "lien": ""
+  },
+  {
+   "rubrique": "Sport",
+   "source": "Exemple",
+   "titre": "Exemple d'article sport n°5",
+   "lien": ""
+  },
+  {
+   "rubrique": "Jeux vidéo",
+   "source": "Exemple",
+   "titre": "Exemple d'article jeux vidéo n°5",
+   "lien": ""
+  },
+  {
+   "rubrique": "Streetwear",
+   "source": "Exemple",
+   "titre": "Exemple d'article streetwear n°6",
+   "lien": ""
+  },
+  {
+   "rubrique": "Sneakers",
+   "source": "Exemple",
+   "titre": "Exemple d'article sneakers n°6",
+   "lien": ""
+  },
+  {
+   "rubrique": "Sport",
+   "source": "Exemple",
+   "titre": "Exemple d'article sport n°6",
+   "lien": ""
+  },
+  {
+   "rubrique": "Jeux vidéo",
+   "source": "Exemple",
+   "titre": "Exemple d'article jeux vidéo n°6",
+   "lien": ""
+  }
+ ]
+}
