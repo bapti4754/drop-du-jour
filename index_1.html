@@ -1,0 +1,74 @@
+<title>Drop du jour</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Site d'actu streetwear, sneakers, sport et jeux vidéo en français. On filtre par rubrique et on change la sélection un nombre limité de fois par jour. Style affiche urbaine.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#ecece8;--fg:#111;--card:#fff;--hot:#ff4b12;--mute:#55554f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111;--fg:#f2f2ee;--card:#1d1d1b;--mute:#aaa9a0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111;--fg:#f2f2ee;--card:#1d1d1b;--mute:#aaa9a0;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:900px;margin:auto;padding-block:32px 56px}
+h1{font:900 clamp(3rem,14vw,7rem)/.9 Impact,"Arial Narrow",sans-serif;text-transform:uppercase;margin:0 0 8px}
+h1 span{color:var(--hot)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+button{font:700 .95rem system-ui,sans-serif;background:transparent;color:inherit;border:2px solid var(--fg);padding:8px 14px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+button:disabled{opacity:.45;cursor:default}
+#liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+article{background:var(--card);padding:16px;border-top:5px solid var(--hot);min-width:0;overflow-wrap:anywhere}
+article a{color:inherit;font-weight:700}
+article img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:10px}
+#lien{display:inline-block;background:var(--hot);color:#111;font-weight:700;padding:10px 16px;text-decoration:none}
+article button{border:0;padding:0;text-align:left;font-size:1.1rem}
+article button+*{margin-top:8px}
+article p{white-space:pre-line}
+small{color:var(--mute);display:block;margin-bottom:6px}
+footer{margin-top:24px;display:flex;flex-direction:column;align-items:start;gap:10px}
+</style>
+<main>
+<h1>Drop <span>du jour</span></h1>
+<p id="date">Chargement…</p>
+<nav id="rubriques" aria-label="Rubriques"></nav>
+<div id="liste"></div>
+<footer>
+<button id="changer">Changer les actus</button>
+<p id="reste" aria-live="polite"></p>
+<p id="abo" hidden><a id="lien" target="_blank" rel="noopener">M'abonner pour soutenir le site</a><br><small>Abonnement mensuel de soutien, 2 € par mois, sans avantage en plus. Version de test : aucun argent réel n'est prélevé.<br><a style="color:inherit" href="https://billing.stripe.com/p/login/test_5kQcN71rW5U594R6RA8Zq00" target="_blank" rel="noopener">Gérer ou résilier mon abonnement</a></small></p>
+</footer>
+</main>
+<script>
+// Colle ton lien Stripe entre les guillemets :
+const LIEN_ABONNEMENT="https://buy.stripe.com/test_5kQcN71rW5U594R6RA8Zq00";
+const GRATUITS=3,$=id=>document.getElementById(id),jour=new Date().toDateString();
+let ouvert=null,data={articles:[]},rub="Tout",page=0,pris=0;
+try{const s=JSON.parse(localStorage.getItem("drop"));if(s&&s.jour===jour){pris=s.pris;page=s.pris}}catch(e){}
+if(LIEN_ABONNEMENT.startsWith("https://buy.stripe.com/")){$("lien").href=LIEN_ABONNEMENT;$("abo").hidden=false}
+function el(nom,texte){const e=document.createElement(nom);if(texte)e.textContent=texte;return e}
+function carte(a,complet){
+  const c=el("article");
+  if(a.image){const m=el("img");m.src=a.image;m.alt="";m.onerror=()=>m.remove();c.append(m)}
+  c.append(el("small",a.rubrique+" · "+a.date+" · écrit avec une IA"));
+  if(complet){
+    c.append(el("strong",a.titre),el("p",a.texte));
+    if(a.lien&&a.lien.startsWith("https://")){const s=el("a","Source : "+a.source);s.href=a.lien;s.target="_blank";s.rel="noopener";c.append(s,el("br"))}
+    const r=el("button","Retour");r.onclick=()=>{ouvert=null;affiche()};c.append(r);
+  }else{const b=el("button",a.titre);b.onclick=()=>{ouvert=a;affiche()};c.append(b)}
+  return c;
+}
+function affiche(){
+  const l=data.articles.filter(a=>rub==="Tout"||a.rubrique===rub);
+  $("liste").textContent="";
+  const debut=l.length?(page*6)%l.length:0;
+  if(ouvert)$("liste").append(carte(ouvert,true));
+  else if(l.length)l.slice(debut,debut+6).forEach(a=>$("liste").append(carte(a)));
+  else $("liste").textContent="Pas encore d'article ici. Reviens bientôt.";
+  $("reste").textContent=(GRATUITS-pris)+" changement(s) gratuit(s) restant(s) aujourd'hui.";
+  $("changer").disabled=pris>=GRATUITS;
+}
+["Tout","Streetwear","Sneakers","Sport","Jeux vidéo"].forEach(r=>{
+  const b=document.createElement("button");b.textContent=r;b.setAttribute("aria-pressed",r===rub);
+  b.onclick=()=>{rub=r;ouvert=null;[...$("rubriques").children].forEach(x=>x.setAttribute("aria-pressed",x===b));affiche()};
+  $("rubriques").append(b)});
+$("changer").onclick=()=>{if(pris>=GRATUITS)return;pris++;page++;try{localStorage.setItem("drop",JSON.stringify({jour,pris}))}catch(e){}affiche()};
+fetch("articles.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{data={articles:d.filter(a=>a.publie===true)};$("date").textContent="Les articles du moment";affiche()}).catch(()=>{$("date").textContent="Impossible de charger les articles.";});
+</script>
