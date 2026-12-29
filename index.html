@@ -17,6 +17,7 @@ button:disabled{opacity:.45;cursor:default}
 #liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
 article{background:var(--card);padding:16px;border-top:5px solid var(--hot);min-width:0;overflow-wrap:anywhere}
 article a{color:inherit;font-weight:700}
+article img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:10px}
 small{color:var(--mute);display:block;margin-bottom:6px}
 footer{margin-top:24px;display:flex;flex-direction:column;align-items:start;gap:10px}
 </style>
@@ -43,6 +44,7 @@ function affiche(){
     const c=document.createElement("article"),s=document.createElement("small"),t=document.createElement(a.lien?"a":"strong");
     s.textContent=a.rubrique+" · "+a.source;t.textContent=a.titre;
     if(a.lien&&a.lien.startsWith("https://")){t.href=a.lien;t.target="_blank";t.rel="noopener"}
+    if(a.image&&a.image.startsWith("https://")){const m=document.createElement("img");m.src=a.image;m.alt="";m.loading="lazy";m.referrerPolicy="no-referrer";m.onerror=()=>m.remove();c.append(m)}
     c.append(s,t);$("liste").append(c)});
   if(!l.length)$("liste").textContent="Pas d'actu dans cette rubrique pour le moment.";
   $("reste").textContent=(GRATUITS-pris)+" changement(s) gratuit(s) restant(s) aujourd'hui.";
